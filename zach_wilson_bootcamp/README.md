@@ -3,6 +3,7 @@ Link: https://www.youtube.com/playlist?list=PLwUdL9DpGWU0lhwp3WCxRsb1385KFTLYE
 
 2. For labs in this playlist, we have installed:
 ## 1. Docker on Vs code terminal >> wsl
+## In mac, we have downloaded docker desktop
     Steps for Installing docker on wsl:
         1. Install docker engine inside ubuntu: 
             get files to install: curl -fsSL https://get.docker.com -o get-docker.sh
@@ -68,12 +69,11 @@ postgres:16	          |  PostgreSQL image
 
 ## 5. docker run -d \
   --name postgres \
-  -e POSTGRES_USER=pparihar \
-  -e POSTGRES_PASSWORD=pparihar123 \
+  -e POSTGRES_USER=admin \
+  -e POSTGRES_PASSWORD=admin123 \
   -e POSTGRES_DB=mydb \
   -p 5432:5432 \
-  -v postgres_data:/var/lib/postgresql/data \
-  postgres
+  postgres:16
 
   Explaination:
     docker run - starts a new container from image
@@ -125,3 +125,21 @@ postgres:16	          |  PostgreSQL image
     Database: mydb
     User: pparihar
     Password: pparihar123
+
+## 7. Can later on clear postgre mounts to clear up space
+
+## 8. We have a folder /Users/puneetparihar/Desktop/puneet/GitHub_Pull/Data_Engineering/zach_wilson_bootcamp/spark_docker_setup
+    -> here we have a docker_compose.yml file
+    -> we can run "docker compose up" to create containers from this file
+    -> The environment that we will get will have the following installed
+        -> Spark
+        -> Jupyter lab
+        -> Minio
+        -> Iceberg
+    -> We can access spark on Jupyter lab by opeining http://localhost:8888/
+    -> all the notebooks created under "/Users/puneetparihar/Desktop/puneet/GitHub_Pull/Data_Engineering/zach_wilson_bootcamp/spark_docker_setup/notebooks" will reflect in jupyter lab
+    -> to add any data add your data file to "/Users/puneetparihar/Desktop/puneet/GitHub_Pull/Data_Engineering/zach_wilson_bootcamp/spark_docker_setup/data"
+
+## We can access minio bucket using http://0.0.0.0:9001/
+    user: admin
+    password: password
